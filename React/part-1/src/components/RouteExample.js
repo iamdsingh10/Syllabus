@@ -6,6 +6,7 @@ import UserMgmt from '../pages/UserMgmt';
 import './route-example.css';
 import AddUsers from '../pages/AddUsers';
 import GetUserDetails from '../pages/GetUserDetails';
+import { UserSessionContext } from './UserSessionContext';
 
 export default function RouteExample() {
 
@@ -30,8 +31,7 @@ function NotFound(){
         </ul>
       </nav> */}
 
-      
-
+     
       <Routes>
         <Route path='/' element={<Home />} />
         <Route path='/login' element={<Login />} />
@@ -42,6 +42,9 @@ function NotFound(){
         </Route>
         <Route path='*' element={<NotFound />} />
       </Routes>
+      
+
+      
       
     </BrowserRouter>
   );

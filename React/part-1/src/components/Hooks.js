@@ -1,6 +1,6 @@
 // this is going to be the data hook  where i am going to store the data
 
-import {useState} from 'react'
+import { createContext, useContext, useState } from 'react'
 
 const initialTodos= [
     {
@@ -20,22 +20,30 @@ const initialTodos= [
     }
 ]
 
-export function useTodo (){  // this is my custom hook
+const TodoContext = createContext(null)
+
+export function TodoProvider({ children }) {
     const [todoList,setTodoList] = useState(initialTodos)
-    return {
+
+    const value = {
         todoList,
+        getAllCompleteTodos: ()=> todoList
+            .filter(todo => todo.status.toLowerCase() === 'complete')
+            .map(todo => todo.name),
         markTodoAsComplete: (id)=>{
-            setTodoList(todoList =>{
-                const list = [...todoList];
-                list.some(todo => {
-                    if(todo.id === id){
-                        todo.status = 'complete'
-                        return true
-                    }
-                    return false
-                })
-                return list;
-            })
+            setTodoList(currentTodos => currentTodos.map(todo =>
+                todo.id === id ? { ...todo, status: 'complete' } : todo
+            ))
         }
     }
+
+    return <TodoContext.Provider value={value}>{children}</TodoContext.Provider>
+}
+
+export function useTodo (){
+    const context = useContext(TodoContext)
+    if (context === null) {
+        throw new Error('useTodo must be used within a TodoProvider')
+    }
+    return context
 }

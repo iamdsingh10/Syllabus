@@ -75,6 +75,39 @@ app.get('/persons', (req, res) => {
     }, 200);
 });
 
+const SESSION_LIST={}
+const { v4 } = require('uuid');
+
+
+app.post('/login', (req, res) => {
+    const sessionId = v4();
+    SESSION_LIST[sessionId] = true;
+
+    res.status(200).json({
+        success: true,
+        sessionId: sessionId
+    });
+});
+
+app.get('/get-current-user', (req, res) => {
+    const sessionId = req.query.sessionID;
+    if(SESSION_LIST[sessionId]){
+    res.status(200)
+    res.send({
+        userDetails:{
+            name: 'kuntal',
+            email:'kuntal@gmail.com'
+        }
+    })
+    return 
+    }
+        res.status(401)
+        res.send({
+            error: 'User not logged in'
+        })
+    
+})
+
 app.get('/persons/:id', (req, res) => {
     const id = Number(req.params.id); // convert route parameter to a number
     res.status(200).json(personInMemory.filter(p => p.id)[0]);

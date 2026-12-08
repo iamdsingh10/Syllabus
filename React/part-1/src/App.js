@@ -37,6 +37,11 @@ import { BatchExample2, BatchExample1, BatchExample3 } from './components/BatchE
 import { FileUploadExample } from './components/FileUploadExample';
 import { HooksExample } from './components/HooksExample';
 import { ListAllComponent } from './components/ListAllComponent';
+import { TodoProvider } from './components/Hooks';
+import AuthApp from './components/AuthApp';
+import UseReducerExample from './UseReducerExample';
+import { UseStoreExample } from './UseStoreExample';
+import { ContentEditableExample } from './ContentEditableExample';
 
 
 
@@ -283,9 +288,36 @@ return <>
         </div>
         <div>
             <h4>Custom Hook</h4>
-            <HooksExample/>
-            <ListAllComponent/>
+            <TodoProvider>
+                <HooksExample/>
+                <ListAllComponent/>
+            </TodoProvider>
            
+        </div>
+        <div>
+            <h2>Lectiure:11</h2>
+            <div>
+                <AuthApp/>
+            </div>
+        </div>
+        <div>
+            <h2>lecture:12</h2>
+            <h3>useReducer Example</h3>
+            <div><UseReducerExample/></div>
+            <div>
+                <h3>Redux</h3>
+                <div>
+                    <UseStoreExample/>
+                </div>
+            </div>
+        </div>
+        <div>
+            <h2>lecture: 13 - Deployment</h2>
+            <h3>Content Editable Assignment</h3>
+            <div>
+                <ContentEditableExample/>
+            </div>
+            <h3>Code </h3>
         </div>
     </div>
 
